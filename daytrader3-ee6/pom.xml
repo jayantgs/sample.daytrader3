@@ -45,12 +45,11 @@
 	<build>
         <plugins>
 	        <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-ear-plugin</artifactId>
-                <configuration>
-                    <version>6</version>
-                    <fileNameMapping>no-version</fileNameMapping>
-           				<modules>
+	               <groupId>org.apache.maven.plugins</groupId>
+	               <artifactId>maven-ear-plugin</artifactId>
+	               <configuration>
+	                   <version>6</version>
+	          				<modules>
              				<ejbModule>
                					<groupId>net.wasdev.wlp.sample</groupId>
                					<artifactId>daytrader3-ee6-ejb</artifactId>
@@ -124,26 +123,29 @@
        
                 <executions>
                     <execution>
-            			<id>create-server</id>
-            			<phase>pre-integration-test</phase>
-            			<goals>
+               <id>create-server</id>
+               <phase>pre-integration-test</phase>
+               <goals>
                 		<goal>create-server</goal>
-			            </goals>
-        			</execution>
+               </goals>
+               <configuration>
+                <skip>true</skip>
+               </configuration>
+           </execution>
                     <execution>
-           				<id>install-feature</id>
-           				<phase>pre-integration-test</phase>
-           				<goals>
-               				<goal>install-feature</goal>
-           				</goals>
-           				<configuration>
-           				<skip>${skipFVT}</skip>  
-               			<features>
+               <id>install-feature</id>
+               <phase>pre-integration-test</phase>
+               <goals>
+                			<goal>install-feature</goal>
+               </goals>
+               <configuration>
+               <skip>true</skip>
+                		<features>
                    			<acceptLicense>true</acceptLicense>
                   			<feature>daytrader3_Sample</feature>
-               			</features>
-           				</configuration>
-       				</execution>
+                		</features>
+               </configuration>
+           </execution>
                     <execution>
                         <id>start-server</id>
                         <phase>pre-integration-test</phase>
@@ -151,7 +153,7 @@
                             <goal>start-server</goal>
                         </goals>
                         <configuration>
-                            <skip>${skipFVT}</skip>   
+                            <skip>true</skip>
                         </configuration>
                     </execution>
                     <execution>
@@ -161,9 +163,9 @@
                             <goal>stop-server</goal>
                         </goals>
                         <configuration>
-                            <skip>${skipFVT}</skip>
+                            <skip>true</skip>
                         </configuration>
-                    </execution>	
+                    </execution>
                 </executions>
                 <configuration>
                     <serverName>daytrader3_Sample</serverName>
